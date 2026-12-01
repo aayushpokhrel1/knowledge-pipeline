@@ -429,13 +429,14 @@ Knowledge Pipeline is just glue and docs. All credit to the underlying projects:
 
 ## License
 
-This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
+This project is licensed under the Apache License 2.0. See [LICENSE](LICENSE) for details.
 
-MIT is a permissive open-source license that allows you to:
+Apache 2.0 is a permissive open-source license that allows you to:
 - ✅ Use this software for personal, commercial, and private purposes
 - ✅ Modify and distribute the software
 - ✅ Include it in proprietary applications
 
-With just one requirement: include a copy of the license and copyright notice.
+You must keep the license and copyright notice and mark files you change. It also grants a patent
+license and gives no rights to the project's names or trademarks.
 
-**Copyright © 2026 Aayush Pokhrel**
+**Copyright © 2026 Enamel Vault LLC**
