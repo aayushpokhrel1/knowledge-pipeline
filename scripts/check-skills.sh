@@ -73,6 +73,16 @@ if [ -n "$dashes" ]; then
   report "em or en dashes found above; use a comma, colon, parentheses or two sentences"
 fi
 
+# 4d. The `## Phase` line is a contract other tools parse (delegate advise in
+#     delegation-pipeline owns the format, wipboard reads it), so the scaffold
+#     must offer exactly the six phase words and must describe the section.
+f="skills/project-scaffold/SKILL.md"
+grep -qF '## Phase' "$f" || report "$f does not mention the '## Phase' section"
+for w in idea spec building testing shipped parked; do
+  grep -qw "$w" "$f" || report "$f does not offer the phase word '$w'"
+done
+grep -qF '(since YYYY-MM-DD)' "$f" || report "$f does not give the '(since YYYY-MM-DD)' grammar"
+
 # 5. Every graphify hook must be named in register-hooks.py and in BOTH doc
 #    tables. Two hooks were added once and the README kept describing four of
 #    them, with a design note that asserted the opposite of what the new one
