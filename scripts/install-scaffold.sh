@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 #
-# Installs skills/project-scaffold and its /project-scaffold command into
-# ~/.claude as a USER-LEVEL skill, not a plugin: a plugin copy would show up
-# alongside the user-level one under a second name and the two would collide.
+# Installs skills/project-scaffold and its /project-scaffold command, plus the
+# /update-docs command, into ~/.claude as a USER-LEVEL skill, not a plugin: a
+# plugin copy would show up alongside the user-level one under a second name and
+# the two would collide.
 #
 # Linked at the repo so `git pull` updates the installed skill in place, with a
 # copy as the fallback for a filesystem that refuses symlinks (Windows without
@@ -71,6 +72,7 @@ install_project_scaffold() {
   mkdir -p "$claude_dir/skills" "$claude_dir/commands" "$claude_dir/bin"
   link_or_copy "$repo/skills/project-scaffold" "$claude_dir/skills/project-scaffold" || return 1
   link_or_copy "$repo/commands/project-scaffold.md" "$claude_dir/commands/project-scaffold.md" || return 1
+  link_or_copy "$repo/commands/update-docs.md" "$claude_dir/commands/update-docs.md" || return 1
   # The vault-write tool. Installed next to the skill because the skill's one
   # inviolable rule (note text never touches a command line) is only actually
   # enforced by having a paths-only tool to reach for instead.

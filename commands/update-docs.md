@@ -90,14 +90,22 @@ unverified is how the next session gets it wrong.
 When a claim turns out false, **correct it where it sits**. Do not add a newer note underneath,
 because the next reader may hit the old line first.
 
+**If the root `CLAUDE.md` has a `## Phase` section, check that its line is still true.** The
+line's grammar is `<word> (since YYYY-MM-DD): <optional note>`, with the word one of `idea spec
+building testing shipped parked`. If the project has moved on, rewrite the line with the new
+word and today's date. `delegate advise` and wipboard read this line, so a stale one gives wrong
+advice and a wrong board.
+
 ## 6. Report, then commit
 
 Say plainly what was stale, what moved, what was cut, and what you verified. Commit the tracked
 docs. Mind what is gitignored: a gitignored doc with a canonical copy elsewhere (a vault, a
-wiki) needs that copy updated too, and for the Obsidian vault write the content to a FILE first
-and have WSL read that path, never put note text on the command line.
+wiki) needs that copy updated too, and for the Obsidian vault write the note to a file first,
+then append it with `python ~/.claude/bin/vault-note.py <Project> <file>` (installed by this
+repo's scaffold installer). Note content never reaches a command line, because a shell executes
+the backticks in it.
 
 Finally, consider whether the sweep found a failure mode worth a mechanical defence: a test, a
 CI check, a grep, or a comment you cannot avoid. **Prefer that over writing a paragraph asking
-future readers to be careful** — on every project where this has come up, the rule was already
+future readers to be careful**. On every project where this has come up, the rule was already
 written down somewhere before it was broken.

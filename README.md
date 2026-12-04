@@ -57,7 +57,8 @@ It is careful about three things worth knowing:
 
 It installs as a **user-level skill, not a plugin**, so it works in every project on the
 machine without being added per repo. The setup scripts link it at this checkout (a symlink,
-or a junction on Windows), so `git pull` updates the installed skill in place.
+or a junction on Windows), so `git pull` updates the installed skill in place. The same
+installer puts `/update-docs` in place, the sweep that keeps the docs the scaffold set up true.
 
 ---
 
@@ -406,7 +407,7 @@ Three more things worth knowing:
   the hooks install once, natively).
 - **claude-obsidian** cloned into `./claude-obsidian/` (not vendored into this repo).
 - **`~/.claude/bin/vault-note.py`**, the paths-only vault append, plus the `/project-scaffold`
-  skill and command.
+  skill and command and `/update-docs`, the sweep that keeps the docs the scaffold set up true.
 - A **vault**, initialized and health-checked.
 - **Optional, with `KP_WITH_SKILLS=1`:** the [companion skills](#optional-companion-claude-skills)
   humanizer and ponytail.

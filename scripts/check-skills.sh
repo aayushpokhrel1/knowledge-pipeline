@@ -60,6 +60,18 @@ for f in $skills; do
   fi
 done
 
+# 1b. The same home-directory check over commands/*.md. Commands ship to other
+#     machines just like skills, so a path baked into one is wrong everywhere
+#     except the author's laptop, for the same reason.
+for f in commands/*.md; do
+  [ -e "$f" ] || continue
+  echo "checking $f"
+  if grep -nE '(/home/[a-z]|/Users/[A-Za-z]|C:[/\\]+Users[/\\]+[A-Za-z]|/mnt/[a-z]/Users/[A-Za-z])' "$f" \
+       | grep -vE '<[a-z]+>|Users/you|Users/someone' ; then
+    report "$f hardcodes a home directory"
+  fi
+done
+
 # 4c. No em or en dashes in tracked docs or scripts. It is the author's writing
 #     rule for everything written for him, and a sweep on 2026-11-24 found 14
 #     of them, in README, hooks/README and the skill, written by sessions that
