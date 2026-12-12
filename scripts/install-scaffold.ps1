@@ -1,6 +1,7 @@
-# Installs skills/project-scaffold and its /project-scaffold command into
-# %USERPROFILE%\.claude as a USER-LEVEL skill, not a plugin: a plugin copy would
-# appear under a second name beside the user-level one and the two would collide.
+# Installs skills/project-scaffold and its /project-scaffold command, plus the
+# /update-docs command, into %USERPROFILE%\.claude as a USER-LEVEL skill, not a
+# plugin: a plugin copy would appear under a second name beside the user-level one
+# and the two would collide.
 #
 # A directory junction and a file hard link both work WITHOUT administrator rights or
 # Developer Mode, unlike a symbolic link, and both keep the installed copy pointing at
@@ -39,6 +40,7 @@ function Install-ProjectScaffold {
   $pairs = @(
     @{ Src = (Join-Path $RepoDir 'skills\project-scaffold'); Dst = (Join-Path $ClaudeDir 'skills\project-scaffold'); Kind = 'Junction' },
     @{ Src = (Join-Path $RepoDir 'commands\project-scaffold.md'); Dst = (Join-Path $ClaudeDir 'commands\project-scaffold.md'); Kind = 'HardLink' },
+    @{ Src = (Join-Path $RepoDir 'commands\update-docs.md'); Dst = (Join-Path $ClaudeDir 'commands\update-docs.md'); Kind = 'HardLink' },
     # The vault-write tool. Installed next to the skill because the skill's one
     # inviolable rule (note text never touches a command line) is only actually
     # enforced by having a paths-only tool to reach for instead.

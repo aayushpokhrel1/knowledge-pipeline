@@ -10,7 +10,8 @@ An opinionated setup for a local-first knowledge stack: Obsidian + Graphify + cl
 | `hooks/` | The six graphify query-first hooks, registered by the setup scripts. `hooks/README.md` is the home for how the gate is scoped and why |
 | `skills/project-scaffold/` | The `/project-scaffold` skill: creates a new project's doc structure, guards and vault folder. Installed into `~/.claude/skills/` by the setup scripts as a USER-LEVEL skill, linked at this repo so a `git pull` updates it in place |
 | `commands/project-scaffold.md` | The slash command that invokes that skill. Installed into `~/.claude/commands/` the same way |
-| `scripts/install-scaffold.{sh,ps1}` | The installer itself, sourced by the matching setup script. **Sourcing must stay side-effect free**: it defines functions only, so CI and the tests can point it at a sandbox and assert on the result |
+| `commands/update-docs.md` | The `/update-docs` command, the sweep that keeps the docs the scaffold set up true. Installed into `~/.claude/commands/` by the same installer |
+| `scripts/install-scaffold.{sh,ps1}` | The installer itself, sourced by the matching setup script. It puts the skill, `/project-scaffold`, `/update-docs` (the sweep that keeps the docs the scaffold set up true) and `vault-note.py` in place. **Sourcing must stay side-effect free**: it defines functions only, so CI and the tests can point it at a sandbox and assert on the result |
 | `scripts/vault-note.py` | The vault append, installed to `~/.claude/bin/`. Takes **paths only**, by design: note text on a command line gets its backticks executed. Do not add a flag that takes text |
 | `scripts/test-vault-note.py` | Self-check for it. The first case appends prose full of backticks, `<name>` and apostrophes and asserts it survives byte for byte |
 | `scripts/test-install-scaffold.{sh,ps1}` | Smoke tests that run the real installer into a throwaway directory. Run them before touching either installer |

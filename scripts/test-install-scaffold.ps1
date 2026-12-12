@@ -40,10 +40,12 @@ try {
 
   $skill = Join-Path $c1 'skills\project-scaffold\SKILL.md'
   $cmd = Join-Path $c1 'commands\project-scaffold.md'
+  $updateDocsCmd = Join-Path $c1 'commands\update-docs.md'
   $cfg = Join-Path $c1 'project-scaffold.config.json'
 
   if (Test-Path $skill) { Pass 'skill installed' } else { Failed 'skill missing' }
   if (Test-Path $cmd) { Pass 'command installed' } else { Failed 'command missing' }
+  if (Test-Path $updateDocsCmd) { Pass 'update-docs command installed' } else { Failed 'update-docs command missing' }
   if (Test-Path $cfg) { Pass 'config written' } else { Failed 'config missing' }
   if (Test-Path (Join-Path $c1 'bin\vault-note.py')) { Pass 'vault-note installed' } else { Failed 'vault-note missing' }
 

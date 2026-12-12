@@ -60,6 +60,18 @@ for f in $skills; do
   fi
 done
 
+# 1b. The same home-directory check over commands/*.md. Commands ship to other
+#     machines just like skills, so a path baked into one is wrong everywhere
+#     except the author's laptop, for the same reason.
+for f in commands/*.md; do
+  [ -e "$f" ] || continue
+  echo "checking $f"
+  if grep -nE '(/home/[a-z]|/Users/[A-Za-z]|C:[/\\]+Users[/\\]+[A-Za-z]|/mnt/[a-z]/Users/[A-Za-z])' "$f" \
+       | grep -vE '<[a-z]+>|Users/you|Users/someone' ; then
+    report "$f hardcodes a home directory"
+  fi
+done
+
 # 4c. No em or en dashes in tracked docs or scripts. It is the author's writing
 #     rule for everything written for him, and a sweep on 2026-11-24 found 14
 #     of them, in README, hooks/README and the skill, written by sessions that
@@ -72,6 +84,16 @@ if [ -n "$dashes" ]; then
   printf '%s\n' "$dashes"
   report "em or en dashes found above; use a comma, colon, parentheses or two sentences"
 fi
+
+# 4d. The `## Phase` line is a contract other tools parse (delegate advise in
+#     delegation-pipeline owns the format, wipboard reads it), so the scaffold
+#     must offer exactly the six phase words and must describe the section.
+f="skills/project-scaffold/SKILL.md"
+grep -qF '## Phase' "$f" || report "$f does not mention the '## Phase' section"
+for w in idea spec building testing shipped parked; do
+  grep -qw "$w" "$f" || report "$f does not offer the phase word '$w'"
+done
+grep -qF '(since YYYY-MM-DD)' "$f" || report "$f does not give the '(since YYYY-MM-DD)' grammar"
 
 # 5. Every graphify hook must be named in register-hooks.py and in BOTH doc
 #    tables. Two hooks were added once and the README kept describing four of

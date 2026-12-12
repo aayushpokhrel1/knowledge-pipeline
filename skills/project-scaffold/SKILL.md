@@ -142,6 +142,9 @@ Ask these as ONE `AskUserQuestion` call, dropping any you already know from Step
    when there's something to put in them today. ARCHITECTURE for a multi-service system or
    a real data model; FINDINGS when the project measures something and the measurements
    need to rule things out. Don't create empty ones.
+6. **What phase is it in?** One of exactly: idea, spec, building, testing, shipped, parked
+   (offer only these six as options), plus an optional one-line note on what the current
+   phase is about. The date is today. (fills the `## Phase` section of CLAUDE.md)
 
 Do not ask about the vault, the gitignore lines, the budget test, or the graph. Those are
 decided: they always happen.
@@ -171,7 +174,7 @@ clone empty.
 
 This is the important file: it's the only one auto-loaded every session. Write it with
 **only the rows this project actually has** (don't list `DESIGN.md` on a CLI tool), and
-include these four sections verbatim in substance:
+include these six sections verbatim in substance:
 
 1. **`## Where things are written down`**: the routing table above, trimmed to this
    project, with these three non-file rows appended:
@@ -211,11 +214,20 @@ include these four sections verbatim in substance:
    CLAUDE.md; that is the shape that got a note's `` `tmux attach` `` executed on
    2026-11-07. And: **updating docs means making them TRUE, not just appending what
    shipped**: correct or strike a stale claim where it sits, and cross-check every number
-   against reality rather than trusting the file.
+   against reality rather than trusting the file. Also check that the `## Phase` line is
+   still true, and if the phase changed, rewrite the line with the new word and today's
+   date in the same grammar.
 
 5. **`## Project rules`**: start it with whatever the interview surfaced (the verify
    command at minimum, e.g. "**Verify with `npx tsc -b && npm test`**"), and leave it to
    grow. One bullet is fine; an empty section is not.
+
+6. **`## Phase`**: directly under the title, one line in the grammar
+   `<word> (since YYYY-MM-DD): <note>`, for example
+   `building (since 2026-12-04): first public release`. The word is the interview's answer,
+   the date is today, and the `: <note>` part is left off when there is no note. Follow it
+   with nothing else in that section. Say in one sentence in the generated file's routing or
+   rules that `delegate advise` and wipboard read this line, so it must stay true.
 
 ## Step 4: the mechanical guards
 
@@ -424,6 +436,8 @@ in the same turn: the user writes PRODUCT truth, not you.
 - **It doesn't fabricate PRODUCT.md decisions.** The interview answers go in; invented
   roadmap items become stale claims the next session acts on.
 - **It doesn't overwrite.** A repo with a 400-line CLAUDE.md gets its gaps filled and that
-  file left alone, with a one-line note if the routing table is missing from it.
+  file left alone, with a one-line note if the routing table is missing from it. An existing
+  CLAUDE.md without a `## Phase` section gets that section added under its title (ask
+  question 6 for it), and nothing else in the file is touched.
 - **It doesn't install a test framework** to host the budget test.
 - **It doesn't touch `core.hooksPath`.** User-global, user's call.
