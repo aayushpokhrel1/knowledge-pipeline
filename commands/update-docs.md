@@ -90,11 +90,18 @@ unverified is how the next session gets it wrong.
 When a claim turns out false, **correct it where it sits**. Do not add a newer note underneath,
 because the next reader may hit the old line first.
 
-**If the root `CLAUDE.md` has a `## Phase` section, check that its line is still true.** The
-line's grammar is `<word> (since YYYY-MM-DD): <optional note>`, with the word one of `idea spec
-building testing shipped parked`. If the project has moved on, rewrite the line with the new
-word and today's date. `delegate advise` and wipboard read this line, so a stale one gives wrong
-advice and a wrong board.
+**Check the `## Phase` line in the root `CLAUDE.md`.** The line's grammar is
+`<word> (since YYYY-MM-DD): <optional note>`, with the word one of `idea spec building testing
+shipped parked`. `delegate advise` and wipboard read this line, so a missing or stale one gives
+wrong advice and a wrong board.
+
+- **Missing or malformed:** work out the phase from the repo (handover, recent commits, open
+  work), propose one line to the user, and add it as a `## Phase` section under the title only
+  after they say yes.
+- **Present but the project has moved on:** propose the new word with today's date, and rewrite
+  the line only after they say yes.
+
+Never write or change the line without asking: the phase is the user's call.
 
 ## 6. Report, then commit
 
