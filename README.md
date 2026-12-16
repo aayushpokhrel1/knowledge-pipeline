@@ -83,7 +83,7 @@ Clone this repo, then run the script for your platform.
 **Linux / macOS / WSL** (this also builds the vault):
 
 ```bash
-git clone https://github.com/aayushpokhrel1/knowledge-pipeline.git
+git clone https://github.com/enamelvault/knowledge-pipeline.git
 cd knowledge-pipeline
 ./setup.sh
 ```
@@ -92,7 +92,7 @@ cd knowledge-pipeline
 first, then:
 
 ```powershell
-git clone https://github.com/aayushpokhrel1/knowledge-pipeline.git
+git clone https://github.com/enamelvault/knowledge-pipeline.git
 cd knowledge-pipeline
 ./setup.ps1
 ```
@@ -312,7 +312,7 @@ collide. `emil-design-eng` is the one broad skill among them, but it describes i
 fallback "when no narrower skill fits", so it yields to the others.
 
 To run them as one pipeline (critique the look and the feel, then fix each problem with the
-right skill), see [Design-Pipeline](https://github.com/aayushpokhrel1/Design-Pipeline).
+right skill), see [Design-Pipeline](https://github.com/enamelvault/Design-Pipeline).
 
 ### Install them (by hand)
 
